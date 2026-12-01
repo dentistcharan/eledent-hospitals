@@ -442,6 +442,26 @@ const nextConfig: NextConfig = {
         destination: "/kondapur-kukatpally-generic/index.html",
       },
       {
+        source: "/dentures",
+        destination: "/dentures/index.html",
+      },
+      {
+        source: "/gum-disease-treatment",
+        destination: "/gum-disease-treatment/index.html",
+      },
+      {
+        source: "/dental-veneers",
+        destination: "/dental-veneers/index.html",
+      },
+      {
+        source: "/rct-with-crown",
+        destination: "/rct-with-crown/index.html",
+      },
+      {
+        source: "/root-canal-treatment",
+        destination: "/root-canal-treatment/index.html",
+      },
+      {
         source: "/banjara-hills-manikonda-generic",
         destination: "/banjara-hills-manikonda-generic/index.html",
       },
