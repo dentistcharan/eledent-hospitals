@@ -5,6 +5,14 @@ const root = process.cwd();
 const sourceDir = path.join(root, "public/kondapur-kukatpally-generic");
 const sourceHtml = fs.readFileSync(path.join(sourceDir, "index.html"), "utf8");
 
+const leadForms = {
+  "root-canal-treatment": ["TKF4rJ7W4edWScQyTzIg", "Root Canal Treatment Google Ads LP"],
+  "rct-with-crown": ["MwMB1H3WkhWcwt805A9c", "RCT with Crown Google Ads LP"],
+  "gum-disease-treatment": ["POrlqYLDW31DkwQgaQvM", "Gum Disease Treatment Google Ads LP"],
+  dentures: ["pWoLhOBV0AB6lkkttWmT", "Dentures Google Ads LP"],
+  "dental-veneers": ["Lnp6nS4daAILKKCRVsOU", "Dental Veneers Google Ads LP"],
+};
+
 const pages = [
   {
     slug: "dentures", title: "Dentures in Hyderabad", eyebrow: "Dentures in Hyderabad",
@@ -151,6 +159,17 @@ function updateFaq(html, p) {
   });
 }
 
+function updateLeadForms(html, p) {
+  const [formId, formName] = leadForms[p.slug];
+  return html
+    .replaceAll("7LyhbdlmO8a3W1TBm8KZ", formId)
+    .replaceAll("Kondapur-Generic Google Ads LP", formName)
+    .replaceAll("Generic Google Ads LP", formName)
+    .replaceAll('data-height="580"', 'data-height="952" data-cookie-consent="true" data-cookie-consent-provider="auto"')
+    .replaceAll('data-height="442"', 'data-height="952" data-cookie-consent="true" data-cookie-consent-provider="auto"')
+    .replace("</body>", '    <script src="https://link.msgsndr.com/js/form_embed.js"></script>\n</body>');
+}
+
 for (const p of pages) {
   const outDir = path.join(root, "public", p.slug);
   fs.cpSync(sourceDir, outDir, { recursive: true, filter: src => !src.includes("index.backup-") });
@@ -166,6 +185,7 @@ for (const p of pages) {
   html = updateWhy(html, p);
   html = updateTreatments(html, p);
   html = updateFaq(html, p);
+  html = updateLeadForms(html, p);
   html = updateSection(html, "cta", section => {
     const withHeading = replaceText(section, /(<h2[^>]*>)[\s\S]*?(<\/h2>)/, p.ctaTitle);
     return replaceText(withHeading, /(<p\b[^>]*>)[\s\S]*?(<\/p>)/, p.ctaText);
