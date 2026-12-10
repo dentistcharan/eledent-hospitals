@@ -49,14 +49,22 @@ type StatCardProps = {
   variant: StatVariant;
 };
 
-const StatCard: FC<StatCardProps> = ({ icon: Icon, value, line1, line2, variant }) => {
+const StatCard: FC<StatCardProps> = ({
+  icon: Icon,
+  value,
+  line1,
+  line2,
+  variant,
+}) => {
   const isPrimary = variant === "primary";
 
   return (
     <div
       className={[
         "rounded-xl p-5",
-        isPrimary ? "bg-orange-500 text-white shadow-lg" : "bg-gray-100 text-gray-800",
+        isPrimary
+          ? "bg-orange-500 text-white shadow-lg"
+          : "bg-gray-100 text-gray-800",
       ].join(" ")}
     >
       <div
@@ -65,14 +73,26 @@ const StatCard: FC<StatCardProps> = ({ icon: Icon, value, line1, line2, variant 
           isPrimary ? "bg-white/20" : "bg-white shadow-sm",
         ].join(" ")}
       >
-        <Icon className={["w-5 h-5", isPrimary ? "" : "text-orange-500"].join(" ")} />
+        <Icon
+          className={["w-5 h-5", isPrimary ? "" : "text-orange-500"].join(" ")}
+        />
       </div>
 
       <p className="text-2xl font-bold leading-none">{value}</p>
-      <p className={["text-xs mt-2", isPrimary ? "opacity-95" : "text-gray-600"].join(" ")}>
+      <p
+        className={[
+          "text-xs mt-2",
+          isPrimary ? "opacity-95" : "text-gray-600",
+        ].join(" ")}
+      >
         {line1}
       </p>
-      <p className={["text-xs font-semibold mt-1", isPrimary ? "" : "text-gray-600"].join(" ")}>
+      <p
+        className={[
+          "text-xs font-semibold mt-1",
+          isPrimary ? "" : "text-gray-600",
+        ].join(" ")}
+      >
         {line2}
       </p>
     </div>
@@ -125,13 +145,13 @@ const AboutDetails: FC = () => {
                       Quality Dental Care
                     </p>
                     <p className="lg:text-[15px] text-sm text-black mt-1 leading-snug">
-                      Specialist-led treatments, modern technology & five multi-speciality dental hospitals across Hyderabad.
+                      Specialist-led treatments, modern technology & five
+                      multi-speciality dental hospitals across Hyderabad.
                     </p>
                   </div>
                 </div>
               </div>
             </div>
-
           </div>
         </div>
 
@@ -149,7 +169,12 @@ const AboutDetails: FC = () => {
           </p>
 
           <p className="text-gray-500 lg:text-base text-sm leading-relaxed mt-4 max-w-xl">
-            Eledent Dental Hospital is a multi-speciality dental hospital in Hyderabad where specialist care, modern dentistry, and patient comfort come together under one roof. We have built our dental care model around one simple idea: patients should be able to access the right dental expert, the right diagnosis, and the right treatment plan without confusion or delay.
+            Eledent Dental Hospital is a multi-speciality dental hospital in
+            Hyderabad where specialist care, modern dentistry, and patient
+            comfort come together under one roof. We have built our dental care
+            model around one simple idea: patients should be able to access the
+            right dental expert, the right diagnosis, and the right treatment
+            plan without confusion or delay.
           </p>
 
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4">
