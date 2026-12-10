@@ -1,6 +1,14 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import {
+    createContext,
+    useContext,
+    useEffect,
+    useRef,
+    useState,
+    ReactNode,
+} from "react";
+import { usePathname } from "next/navigation";
 import BookingModel from "@/app/components/comman/booking-model";
 
 type AppointmentModalContextType = {
@@ -12,9 +20,50 @@ const AppointmentModalContext = createContext<AppointmentModalContextType | null
 
 export function AppointmentModalProvider({ children }: { children: ReactNode }) {
     const [isOpen, setIsOpen] = useState(false);
+    const pathname = usePathname();
+    const hasAutoOpened = useRef(false);
 
     const openModal = () => setIsOpen(true);
     const closeModal = () => setIsOpen(false);
+
+    useEffect(() => {
+        hasAutoOpened.current = false;
+
+        let animationFrame: number | null = null;
+
+        const checkScrollProgress = () => {
+            animationFrame = null;
+
+            if (hasAutoOpened.current) return;
+
+            const scrollableHeight =
+                document.documentElement.scrollHeight - window.innerHeight;
+
+            if (scrollableHeight <= 0) return;
+
+            const scrollProgress = window.scrollY / scrollableHeight;
+
+            if (scrollProgress >= 0.4) {
+                hasAutoOpened.current = true;
+                setIsOpen(true);
+            }
+        };
+
+        const handleScroll = () => {
+            if (animationFrame !== null) return;
+            animationFrame = window.requestAnimationFrame(checkScrollProgress);
+        };
+
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        checkScrollProgress();
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+            if (animationFrame !== null) {
+                window.cancelAnimationFrame(animationFrame);
+            }
+        };
+    }, [pathname]);
 
     return (
         <AppointmentModalContext.Provider value={{ openModal, closeModal }}>
