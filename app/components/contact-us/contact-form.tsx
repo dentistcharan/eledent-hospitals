@@ -128,6 +128,7 @@ const ContactForm: FC = () => {
       setLocationId("");
       setMessage("");
       recaptchaRef.current?.reset();
+      window.location.assign("/thankyou");
     } catch (err) {
       setStatus("error");
       setErrorMessage(

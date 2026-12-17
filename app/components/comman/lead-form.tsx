@@ -117,6 +117,7 @@ const LeadForm: FC<LeadFormProps> = ({
       setMessage("");
       recaptchaRef.current?.reset();
       onSuccess?.();
+      window.location.assign("/thankyou");
     } catch (err) {
       setStatus("error");
       setErrorMessage(
