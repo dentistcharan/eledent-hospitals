@@ -110,6 +110,7 @@ const ContactForm: FC = () => {
           captchaToken,
           pageUrl: window.location.href,
           pageName: "Contact Us",
+          section: "Contact Us Form",
         }),
       });
 
@@ -127,6 +128,7 @@ const ContactForm: FC = () => {
       setLocationId("");
       setMessage("");
       recaptchaRef.current?.reset();
+      window.location.assign("/thankyou");
     } catch (err) {
       setStatus("error");
       setErrorMessage(

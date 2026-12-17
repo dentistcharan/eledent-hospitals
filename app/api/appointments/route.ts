@@ -16,11 +16,18 @@ export async function POST(req: NextRequest) {
       captchaToken,
       pageUrl,
       pageName,
+      section,
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      utmTerm,
+      utmContent,
+      gclid,
     } = body;
 
-    if (!name || !phone || !date || !locationId || !captchaToken) {
+    if (!name || !phone || !pageUrl) {
       return NextResponse.json(
-        { message: "Name, phone, date, location and captcha are required." },
+        { success: false, message: "Name, phone and page URL are required." },
         { status: 400 }
       );
     }
@@ -34,37 +41,38 @@ export async function POST(req: NextRequest) {
 
     const secretKey = process.env.RECAPTCHA_SECRET_KEY;
 
-    if (!secretKey) {
-      return NextResponse.json(
-        { message: "reCAPTCHA secret key is missing on server." },
-        { status: 500 }
-      );
-    }
-
-    const captchaVerifyRes = await fetch(
-      "https://www.google.com/recaptcha/api/siteverify",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: new URLSearchParams({
-          secret: secretKey,
-          response: captchaToken,
-        }).toString(),
+    if (secretKey) {
+      if (!captchaToken) {
+        return NextResponse.json(
+          { success: false, message: "reCAPTCHA verification is required." },
+          { status: 400 }
+        );
       }
-    );
 
-    const captchaVerifyData = await captchaVerifyRes.json();
-
-    if (!captchaVerifyData.success) {
-      return NextResponse.json(
+      const captchaVerifyRes = await fetch(
+        "https://www.google.com/recaptcha/api/siteverify",
         {
-          message: "reCAPTCHA verification failed.",
-          errors: captchaVerifyData["error-codes"] || [],
-        },
-        { status: 400 }
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            secret: secretKey,
+            response: captchaToken,
+          }).toString(),
+        }
       );
+
+      const captchaVerifyData = await captchaVerifyRes.json();
+
+      if (!captchaVerifyData.success) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "reCAPTCHA verification failed.",
+            errors: captchaVerifyData["error-codes"] || [],
+          },
+          { status: 400 }
+        );
+      }
     }
 
     const baseUrl =
@@ -88,7 +96,8 @@ export async function POST(req: NextRequest) {
           locationId,
           message,
           pageUrl,
-          pageName,
+          pageName: pageName || section || "Website Appointment Form",
+          section: section || pageName || "Website Appointment Form",
         }),
       });
 
@@ -104,10 +113,16 @@ export async function POST(req: NextRequest) {
       phone,
       email,
       message,
-      section: "Contact Us Form",
+      section: section || pageName || "Contact Us Form",
       pageUrl: pageUrl || "",
       location: locationName || locationId || "",
       preferredDate: date,
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      utmTerm,
+      utmContent,
+      gclid,
     });
 
     if (!wpOk || !sheetOk) {
@@ -121,7 +136,7 @@ export async function POST(req: NextRequest) {
           success: false,
           message: !wpOk
             ? wpMessage
-            : "Appointment was created, but it could not be added to the leads sheet.",
+            : "Appointment was created, but it could not be added to the appointment sheet.",
         },
         { status: 502 }
       );

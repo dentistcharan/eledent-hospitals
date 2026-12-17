@@ -88,7 +88,7 @@ const LeadForm: FC<LeadFormProps> = ({
     setStatus("submitting");
 
     try {
-      const res = await fetch("/api/leads", {
+      const res = await fetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -97,6 +97,7 @@ const LeadForm: FC<LeadFormProps> = ({
           email: email.trim(),
           message: message.trim(),
           section,
+          pageName: section,
           pageUrl: window.location.href,
           captchaToken,
           ...getUtmParams(),
@@ -116,6 +117,7 @@ const LeadForm: FC<LeadFormProps> = ({
       setMessage("");
       recaptchaRef.current?.reset();
       onSuccess?.();
+      window.location.assign("/thankyou");
     } catch (err) {
       setStatus("error");
       setErrorMessage(
