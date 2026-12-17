@@ -132,6 +132,7 @@ const ContactForm: FC = () => {
       setErrorMessage(
         err instanceof Error ? err.message : "Something went wrong. Please try again."
       );
+      recaptchaRef.current?.reset();
     }
   }
 
