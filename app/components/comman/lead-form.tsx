@@ -121,6 +121,7 @@ const LeadForm: FC<LeadFormProps> = ({
       setErrorMessage(
         err instanceof Error ? err.message : "Something went wrong. Please try again."
       );
+      recaptchaRef.current?.reset();
     }
   }
 

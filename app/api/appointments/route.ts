@@ -110,9 +110,19 @@ export async function POST(req: NextRequest) {
       preferredDate: date,
     });
 
-    if (!wpOk && !sheetOk) {
+    if (!wpOk || !sheetOk) {
+      console.error("Appointment was not saved to every destination:", {
+        appointmentSaved: wpOk,
+        sheetSaved: sheetOk,
+      });
+
       return NextResponse.json(
-        { message: wpMessage },
+        {
+          success: false,
+          message: !wpOk
+            ? wpMessage
+            : "Appointment was created, but it could not be added to the leads sheet.",
+        },
         { status: 502 }
       );
     }

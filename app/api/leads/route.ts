@@ -93,9 +93,49 @@ export async function POST(req: NextRequest) {
       gclid,
     });
 
-    if (!saved) {
+    const baseUrl =
+      process.env.NEXT_PUBLIC_API_BASE_URL ||
+      "https://cms.eledenthospitals.com/wp-json/custom/v1";
+
+    let appointmentSaved = false;
+    let appointmentMessage = "Could not create the appointment.";
+
+    try {
+      const appointmentRes = await fetch(`${baseUrl}/appointments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          message,
+          pageUrl,
+          pageName: section,
+          section,
+        }),
+      });
+
+      const appointmentData = await appointmentRes.json().catch(() => null);
+      appointmentSaved =
+        appointmentRes.ok && appointmentData?.status !== false;
+      appointmentMessage = appointmentData?.message || appointmentMessage;
+    } catch (error) {
+      console.error("Failed to reach WordPress appointments API:", error);
+    }
+
+    if (!appointmentSaved || !saved) {
+      console.error("Lead was not saved to every destination:", {
+        appointmentSaved,
+        sheetSaved: saved,
+      });
+
       return NextResponse.json(
-        { success: false, message: "Could not save your request. Please try again or call us." },
+        {
+          success: false,
+          message: !appointmentSaved
+            ? appointmentMessage
+            : "Appointment was created, but it could not be added to the leads sheet.",
+        },
         { status: 502 }
       );
     }
