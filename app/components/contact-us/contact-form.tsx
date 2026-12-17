@@ -110,6 +110,7 @@ const ContactForm: FC = () => {
           captchaToken,
           pageUrl: window.location.href,
           pageName: "Contact Us",
+          section: "Contact Us Form",
         }),
       });
 

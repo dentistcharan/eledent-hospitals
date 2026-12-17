@@ -20,6 +20,7 @@
  */
 
 const SHEET_NAME = "Landing Pages Leads";
+const SHEET_GID = 1307390433;
 const SECTION_HEADER = "Form Section";
 const MESSAGE_HEADER = "Message";
 const PREFERRED_DATE_HEADER = "Preferred Date";
@@ -35,7 +36,11 @@ function doPost(e) {
       return jsonResponse({ ok: false, message: "Unauthorized." });
     }
 
-    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+    const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet =
+      spreadsheet.getSheets().find(function (item) {
+        return item.getSheetId() === SHEET_GID;
+      }) || spreadsheet.getSheetByName(SHEET_NAME);
     if (!sheet) {
       return jsonResponse({ ok: false, message: "Sheet not found: " + SHEET_NAME });
     }
