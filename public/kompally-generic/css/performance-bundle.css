@@ -304,12 +304,12 @@ ul {
     text-align: center;
 }
 
-.book-appointment .service-form .input-group {
+.book-appointment .service-form .input-group , #book-popup .service-form .input-group  {
     margin-bottom: 20px;
     position: relative;
 }
 
-.book-appointment .service-form .input-group .input-group-text {
+.book-appointment .service-form .input-group .input-group-text , #book-popup .service-form .input-group .input-group-text  {
     background-color: transparent;
     border: 0px;
     color: #32B6A8;
@@ -321,11 +321,11 @@ ul {
     padding: 8px;
 }
 
-.book-appointment .service-form .input-group .input-group-text i {
+.book-appointment .service-form .input-group .input-group-text i , #book-popup .service-form .input-group .input-group-text i  {
     color: #f37326;
 }
 
-.book-appointment .service-form .input-group .form-control {
+.book-appointment .service-form .input-group .form-control , #book-popup .service-form .input-group .form-control  {
     padding: 11px 11px;
     font-size: 15px;
     padding-left: 44px;
@@ -335,15 +335,15 @@ ul {
     background-color: #fff;
 }
 
-.book-appointment .service-form .input-group .form-control::-webkit-input-placeholder {
+.book-appointment .service-form .input-group .form-control::-webkit-input-placeholder , #book-popup .service-form .input-group .form-control::-webkit-input-placeholder  {
     color: #000;
 }
 
-.book-appointment .service-form .input-group .form-control:-ms-input-placeholder {
+.book-appointment .service-form .input-group .form-control:-ms-input-placeholder , #book-popup .service-form .input-group .form-control:-ms-input-placeholder  {
     color: #000;
 }
 
-.book-appointment .service-form .input-group .form-control::placeholder {
+.book-appointment .service-form .input-group .form-control::placeholder , #book-popup .service-form .input-group .form-control::placeholder  {
     color: #000;
 }
 

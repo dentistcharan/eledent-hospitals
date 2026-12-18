@@ -3,7 +3,7 @@
 // Hardcoded (instead of an env var) so the server's deploy doesn't need any
 // extra environment configuration beyond a plain git pull + rebuild.
 const SHEETS_WEBHOOK_URL =
-  "https://script.google.com/macros/s/AKfycbzsUkmdVA4I3zpL33K2WdzRvn6r3SqaPO83unjpnlvM6QOJFjg48WynoWXLjySkVdn25w/exec";
+  "https://script.google.com/macros/s/AKfycbw2e3G5aRE01K4e0MBiSjXrAKo7YNJA_N3etXmxv5QI1_-LY3Yv9KxklJuUwUPOi-XRnA/exec";
 
 export type LeadSheetInput = {
   name: string;
@@ -13,6 +13,14 @@ export type LeadSheetInput = {
   pageName: string;
   pageUrl: string;
   preferredDate?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_term?: string;
+  utm_content?: string;
+  gclid?: string;
+  fbclid?: string;
+  submissionId: string;
 };
 
 /**
@@ -34,6 +42,14 @@ export async function appendLeadToSheet(input: LeadSheetInput): Promise<boolean>
     pageName: input.pageName,
     message: input.message || "",
     preferredDate: input.preferredDate || "",
+    utmSource: input.utm_source || "",
+    utmMedium: input.utm_medium || "",
+    utmCampaign: input.utm_campaign || "",
+    utmTerm: input.utm_term || "",
+    utmContent: input.utm_content || "",
+    gclid: input.gclid || "",
+    fbclid: input.fbclid || "",
+    submissionId: input.submissionId,
   };
 
   try {

@@ -2,6 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 import { appendLeadToSheet } from "@/lib/leads-sheet";
 import { sendLeadEmail } from "@/lib/lead-email";
 
+const ATTRIBUTION_FIELDS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_term",
+  "utm_content",
+  "gclid",
+  "fbclid",
+] as const;
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -17,6 +27,26 @@ export async function POST(req: NextRequest) {
       pageUrl,
       pageName,
     } = body;
+
+    let submittedUrl: URL | null = null;
+    try {
+      submittedUrl = pageUrl ? new URL(pageUrl) : null;
+    } catch {
+      submittedUrl = null;
+    }
+
+    const attribution = Object.fromEntries(
+      ATTRIBUTION_FIELDS.map((field) => [
+        field,
+        String(
+          body[field] ||
+            submittedUrl?.searchParams.get(field) ||
+            req.cookies.get(field)?.value ||
+            "",
+        ).slice(0, 500),
+      ]),
+    ) as Record<(typeof ATTRIBUTION_FIELDS)[number], string>;
+    const submissionId = crypto.randomUUID();
 
     if (!name || !phone || !captchaToken) {
       return NextResponse.json(
@@ -88,6 +118,8 @@ export async function POST(req: NextRequest) {
           message,
           pageUrl,
           pageName,
+          ...attribution,
+          submissionId,
         }),
       })
         .then(async (wpRes) => {
@@ -107,6 +139,8 @@ export async function POST(req: NextRequest) {
         pageName: pageName || "Website Form",
         pageUrl: pageUrl || "",
         preferredDate: date,
+        ...attribution,
+        submissionId,
       }),
       sendLeadEmail({
         name,
