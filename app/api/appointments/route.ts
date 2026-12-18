@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { appendLeadToSheet } from "@/lib/leads-sheet";
 import { sendLeadEmail } from "@/lib/lead-email";
+import { initiateDeepCall } from "@/lib/deepcall";
 
 const ATTRIBUTION_FIELDS = [
   "utm_source",
@@ -162,25 +163,11 @@ export async function POST(req: NextRequest) {
 
     const callLocation = String(locationName || locationId || "").trim();
     if (callLocation) {
-      try {
-        const callResponse = await fetch(new URL("/api/click-to-call", req.url), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            customer: phone,
-            locationId: callLocation,
-          }),
-          cache: "no-store",
-        });
-
-        if (!callResponse.ok) {
-          const callError = await callResponse.text();
-          console.error("Failed to initiate DeepCall:", callError);
-        }
-      } catch (callError) {
+      const callResult = await initiateDeepCall(phone, callLocation);
+      if (!callResult.success) {
         // The lead is already saved, so a telephony outage must not turn a
         // successful form submission into an error for the customer.
-        console.error("Error initiating DeepCall:", callError);
+        console.error("Failed to initiate DeepCall:", callResult);
       }
     }
 
