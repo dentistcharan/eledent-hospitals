@@ -1,52 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { FC } from "react";
 import { useRouter } from "next/navigation";
 import ReCAPTCHA from "react-google-recaptcha";
-
-type LocationOption = {
-  id: string;
-  city: string;
-};
+import { CLINIC_LOCATIONS } from "@/lib/clinic-locations";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-function todayIso() {
-  return new Date().toISOString().split("T")[0];
-}
-
 const ContactForm: FC = () => {
   const router = useRouter();
-  const [locations, setLocations] = useState<LocationOption[]>([]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [date, setDate] = useState("");
   const [locationId, setLocationId] = useState("");
-  const [message, setMessage] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const recaptchaRef = useRef<ReCAPTCHA>(null);
   const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
-
-  useEffect(() => {
-    const baseUrl =
-      process.env.NEXT_PUBLIC_API_BASE_URL ||
-      "https://cms.eledenthospitals.com/wp-json/custom/v1";
-
-    fetch(`${baseUrl}/locations`, { cache: "no-store" })
-      .then((res) => res.json())
-      .then((result) => {
-        if (result?.success && Array.isArray(result.data)) {
-          const valid = result.data
-            .filter((loc: { city?: string }) => typeof loc.city === "string" && loc.city.trim() !== "")
-            .map((loc: { id: string; city: string }) => ({ id: loc.id, city: loc.city }));
-          setLocations(valid);
-        }
-      })
-      .catch(() => setLocations([]));
-  }, []);
 
   const inputClasses =
     "w-full bg-white rounded-full px-6 py-3 text-sm text-gray-800 outline-none shadow-[0_2px_20px_rgba(0,0,0,0.12)] focus:ring-2 focus:ring-[#F37021] transition";
@@ -74,11 +45,6 @@ const ContactForm: FC = () => {
       return;
     }
 
-    if (!date) {
-      setErrorMessage("Please choose a preferred date.");
-      return;
-    }
-
     if (!locationId) {
       setErrorMessage("Please choose a location.");
       return;
@@ -95,8 +61,6 @@ const ContactForm: FC = () => {
 
     setStatus("submitting");
 
-    const selectedLocation = locations.find((loc) => loc.id === locationId);
-
     try {
       const res = await fetch("/api/appointments", {
         method: "POST",
@@ -105,10 +69,8 @@ const ContactForm: FC = () => {
           name: trimmedName,
           phone: trimmedPhone,
           email: email.trim(),
-          date,
           locationId,
-          locationName: selectedLocation?.city || locationId,
-          message: message.trim(),
+          locationName: locationId,
           captchaToken,
           pageUrl: window.location.href,
           pageName: "Contact Us",
@@ -125,9 +87,7 @@ const ContactForm: FC = () => {
       setName("");
       setPhone("");
       setEmail("");
-      setDate("");
       setLocationId("");
-      setMessage("");
       recaptchaRef.current?.reset();
       router.push("/thankyou");
     } catch (err) {
@@ -175,7 +135,7 @@ const ContactForm: FC = () => {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelClasses}>Name</label>
+              <label className={labelClasses}>Full Name *</label>
               <input
                 type="text"
                 value={name}
@@ -188,7 +148,7 @@ const ContactForm: FC = () => {
             </div>
 
             <div>
-              <label className={labelClasses}>Phone</label>
+              <label className={labelClasses}>Mobile *</label>
               <input
                 type="tel"
                 value={phone}
@@ -201,57 +161,27 @@ const ContactForm: FC = () => {
             </div>
 
             <div>
-              <label className={labelClasses}>Email</label>
+              <label className={labelClasses}>Email *</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email Address (optional)"
+                placeholder="Email Address"
                 className={inputClasses}
                 maxLength={150}
+                required
               />
             </div>
 
             <div>
-              <label className={labelClasses}>Preferred Date</label>
-              <input
-                type="date"
-                value={date}
-                min={todayIso()}
-                onChange={(e) => setDate(e.target.value)}
-                className={inputClasses}
-                required
-              />
+              <label className={labelClasses}>Location *</label>
+              <select value={locationId} onChange={(e) => setLocationId(e.target.value)} className={`${inputClasses} appearance-none`} required>
+                <option value="">Please Select</option>
+                {CLINIC_LOCATIONS.map((clinic) => (
+                  <option key={clinic} value={clinic}>{clinic}</option>
+                ))}
+              </select>
             </div>
-          </div>
-
-          <div className="mt-4">
-            <label className={labelClasses}>Location</label>
-            <select
-              value={locationId}
-              onChange={(e) => setLocationId(e.target.value)}
-              className={`${inputClasses} appearance-none`}
-              required
-            >
-              <option value="">Select a location</option>
-              {locations.map((loc) => (
-                <option key={loc.id} value={loc.id}>
-                  {loc.city}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="mt-4">
-            <label className={labelClasses}>Message</label>
-            <textarea
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Tell us about your concern (optional)"
-              rows={3}
-              className="w-full bg-white rounded-2xl px-4 py-3 text-sm text-gray-800 outline-none resize-none shadow-[0_2px_20px_rgba(0,0,0,0.12)] focus:ring-2 focus:ring-[#F37021] transition"
-              maxLength={1000}
-            />
           </div>
 
           {siteKey && (
