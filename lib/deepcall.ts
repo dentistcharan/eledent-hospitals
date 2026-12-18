@@ -5,9 +5,9 @@ type AgentConfig = { agentName: string; agentNumber: string; cli: string };
 const agentConfigMap: Record<string, AgentConfig> = {
   kondapur: { agentName: "Kondapur", agentNumber: "7799619994", cli: "917557122391" },
   manikonda: { agentName: "Manikonda", agentNumber: "7799619994", cli: "917557122393" },
-  kompally: { agentName: "Kompally", agentNumber: "917799769994", cli: "07557122393" },
+  kompally: { agentName: "Kompally", agentNumber: "7799619994", cli: "917557122395" },
   kphb: { agentName: "KPHB", agentNumber: "7799619994", cli: "917557122394" },
-  banjarahills: { agentName: "Banjara Hills", agentNumber: "7799619994", cli: "917557122395" },
+  banjarahills: { agentName: "Banjara Hills", agentNumber: "7799619994", cli: "917557122392" },
 };
 
 function normalizeLocationKey(value: string) {
