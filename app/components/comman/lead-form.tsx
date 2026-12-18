@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { FC } from "react";
 import { useRouter } from "next/navigation";
 import ReCAPTCHA from "react-google-recaptcha";
+import { CLINIC_LOCATIONS } from "@/lib/clinic-locations";
 
 type LeadFormProps = {
   /** Human-readable page/section name saved to the leads sheet, e.g. "Website Popup Form". */
@@ -32,7 +33,7 @@ const LeadForm: FC<LeadFormProps> = ({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+  const [location, setLocation] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const recaptchaRef = useRef<ReCAPTCHA>(null);
@@ -64,6 +65,11 @@ const LeadForm: FC<LeadFormProps> = ({
       return;
     }
 
+    if (!location) {
+      setErrorMessage("Please choose a location.");
+      return;
+    }
+
     let captchaToken: string | null = null;
     if (siteKey) {
       captchaToken = recaptchaRef.current?.getValue() || null;
@@ -83,7 +89,8 @@ const LeadForm: FC<LeadFormProps> = ({
           name: trimmedName,
           phone: trimmedPhone,
           email: email.trim(),
-          message: message.trim(),
+          locationId: location,
+          locationName: location,
           pageName,
           pageUrl: window.location.href,
           captchaToken,
@@ -100,7 +107,7 @@ const LeadForm: FC<LeadFormProps> = ({
       setName("");
       setPhone("");
       setEmail("");
-      setMessage("");
+      setLocation("");
       recaptchaRef.current?.reset();
       onSuccess?.();
       router.push("/thankyou");
@@ -145,7 +152,7 @@ const LeadForm: FC<LeadFormProps> = ({
 
       <div className={`grid gap-4 ${title ? "mt-5" : ""} ${variant === "full" ? "sm:grid-cols-2" : "grid-cols-1"}`}>
         <div>
-          <label className={labelClasses}>Name</label>
+          <label className={labelClasses}>Full Name *</label>
           <input
             type="text"
             value={name}
@@ -158,7 +165,7 @@ const LeadForm: FC<LeadFormProps> = ({
         </div>
 
         <div>
-          <label className={labelClasses}>Phone</label>
+          <label className={labelClasses}>Mobile *</label>
           <input
             type="tel"
             value={phone}
@@ -171,28 +178,33 @@ const LeadForm: FC<LeadFormProps> = ({
         </div>
       </div>
 
-      <div className="mt-4">
-        <label className={labelClasses}>Email</label>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email Address (optional)"
-          className={inputClasses}
-          maxLength={150}
-        />
-      </div>
-
-      <div className="mt-4">
-        <label className={labelClasses}>Message</label>
-        <textarea
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us about your concern (optional)"
-          rows={variant === "full" ? 3 : 2}
-          className="w-full bg-white rounded-2xl px-4 py-3 text-sm text-gray-800 outline-none resize-none shadow-[0_2px_20px_rgba(0,0,0,0.12)] focus:ring-2 focus:ring-[#F37021] transition"
-          maxLength={1000}
-        />
+      <div className={`mt-4 grid gap-4 ${variant === "full" ? "sm:grid-cols-2" : "grid-cols-1"}`}>
+        <div>
+          <label className={labelClasses}>Email *</label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email Address"
+            className={inputClasses}
+            maxLength={150}
+            required
+          />
+        </div>
+        <div>
+          <label className={labelClasses}>Location *</label>
+          <select
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            className={`${inputClasses} appearance-none`}
+            required
+          >
+            <option value="">Please Select</option>
+            {CLINIC_LOCATIONS.map((clinic) => (
+              <option key={clinic} value={clinic}>{clinic}</option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {siteKey && (

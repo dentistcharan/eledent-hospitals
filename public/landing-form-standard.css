@@ -1,0 +1,91 @@
+/* Shared Eledent lead-form styling for all static landing pages. */
+.book-appointment {
+  background: #fff !important;
+  border-radius: 22px !important;
+  padding-bottom: 28px !important;
+  overflow: hidden;
+}
+
+.book-appointment h2,
+#book-popup h2,
+.popup-content h2 {
+  color: #f37021 !important;
+  font-weight: 700 !important;
+  text-align: center;
+}
+
+form.lead-form {
+  padding-bottom: 4px !important;
+}
+
+form.lead-form .input-group {
+  margin-bottom: 20px !important;
+}
+
+form.lead-form .form-control {
+  min-height: 48px;
+  border: 1.5px solid #f37021 !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  color: #111 !important;
+  box-shadow: none !important;
+}
+
+form.lead-form .form-control:focus {
+  border-color: #e76014 !important;
+  box-shadow: 0 0 0 3px rgba(243, 112, 33, 0.14) !important;
+}
+
+form.lead-form .input-group-text {
+  color: #f37021 !important;
+}
+
+form.lead-form .g-recaptcha {
+  margin-top: 4px;
+  margin-bottom: 18px !important;
+}
+
+form.lead-form .form-sbmt-btn {
+  margin-top: 6px;
+  margin-bottom: 0 !important;
+}
+
+form.lead-form .form-sbmt-btn .cmn-btn,
+form.lead-form button[type="submit"] {
+  display: block;
+  width: 100% !important;
+  min-height: 52px;
+  padding: 13px 24px !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  background: #f37021 !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  text-align: center;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+form.lead-form .form-sbmt-btn .cmn-btn:hover,
+form.lead-form button[type="submit"]:hover {
+  background: #df5d12 !important;
+}
+
+form.lead-form .lead-form-msg:empty {
+  display: none;
+}
+
+@media (max-width: 575px) {
+  .book-appointment {
+    padding: 20px 14px 24px !important;
+  }
+
+  form.lead-form .row > [class*="col-6"] {
+    width: 100%;
+  }
+
+  form.lead-form .g-recaptcha {
+    overflow: hidden;
+    max-width: 100%;
+  }
+}
