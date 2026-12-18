@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { appendLeadToSheet } from "@/lib/leads-sheet";
+import { sendLeadEmail } from "@/lib/lead-email";
 
 export async function POST(req: NextRequest) {
   try {
@@ -106,6 +107,15 @@ export async function POST(req: NextRequest) {
         pageName: pageName || "Website Form",
         pageUrl: pageUrl || "",
         preferredDate: date,
+      }),
+      sendLeadEmail({
+        name,
+        phone,
+        email,
+        message,
+        pageName: pageName || "Website Form",
+        pageUrl: pageUrl || "",
+        locationId,
       }),
     ]);
 
