@@ -20,14 +20,14 @@ export async function POST(req: NextRequest) {
     if (!name || !phone || !captchaToken) {
       return NextResponse.json(
         { message: "Name, phone and captcha are required." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     if (!/^[0-9]{10}$/.test(phone)) {
       return NextResponse.json(
         { message: "Please enter a valid 10 digit phone number." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     if (!secretKey) {
       return NextResponse.json(
         { message: "reCAPTCHA secret key is missing on server." },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
           secret: secretKey,
           response: captchaToken,
         }).toString(),
-      }
+      },
     );
 
     const captchaVerifyData = await captchaVerifyRes.json();
@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
           message: "reCAPTCHA verification failed.",
           errors: captchaVerifyData["error-codes"] || [],
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -70,11 +70,10 @@ export async function POST(req: NextRequest) {
       process.env.NEXT_PUBLIC_API_BASE_URL ||
       "https://cms.eledenthospitals.com/wp-json/custom/v1";
 
-    let wpOk = false;
     let wpMessage = "Failed to create appointment.";
 
-    try {
-      const wpRes = await fetch(`${baseUrl}/appointments`, {
+    const [wpResult, sheetOk] = await Promise.all([
+      fetch(`${baseUrl}/appointments`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -89,42 +88,43 @@ export async function POST(req: NextRequest) {
           pageUrl,
           pageName,
         }),
-      });
+      })
+        .then(async (wpRes) => {
+          const wpData = await wpRes.json().catch(() => null);
+          if (wpData?.message) wpMessage = wpData.message;
+          return wpRes.ok && wpData?.status !== false;
+        })
+        .catch((error) => {
+          console.error("Failed to reach WordPress appointments API:", error);
+          return false;
+        }),
+      appendLeadToSheet({
+        name,
+        phone,
+        email,
+        message,
+        pageName: pageName || "Website Form",
+        pageUrl: pageUrl || "",
+        preferredDate: date,
+      }),
+    ]);
 
-      const wpData = await wpRes.json().catch(() => null);
-      wpOk = wpRes.ok && wpData?.status !== false;
-      wpMessage = wpData?.message || wpMessage;
-    } catch (error) {
-      console.error("Failed to reach WordPress appointments API:", error);
-    }
-
-    const sheetOk = await appendLeadToSheet({
-      name,
-      phone,
-      email,
-      message,
-      pageName: pageName || "Website Form",
-      pageUrl: pageUrl || "",
-      preferredDate: date,
-    });
+    const wpOk = wpResult;
 
     if (!wpOk && !sheetOk) {
-      return NextResponse.json(
-        { message: wpMessage },
-        { status: 502 }
-      );
+      return NextResponse.json({ message: wpMessage }, { status: 502 });
     }
 
     return NextResponse.json(
       { success: true, message: "Appointment submitted successfully." },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
     console.error("Appointment API error:", error);
 
     return NextResponse.json(
       { message: "Something went wrong while submitting the appointment." },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
