@@ -16,15 +16,15 @@ type AgentConfig = {
 const agentConfigMap: Record<string, AgentConfig> = {
     kondapur: {
         agentName: "Dharani Kondapur",
-        agentNumber: "917799619994",
-        agentCLI: "07557122391",
-        customerCLI: "07557122391",
+        agentNumber: "7799619994",
+        agentCLI: "917557122391",
+        customerCLI: "917557122391",
     },
     manikonda: {
         agentName: "Manikonda",
-        agentNumber: "917799659994",
-        agentCLI: "07557122392",
-        customerCLI: "07557122392",
+        agentNumber: "7799619994",
+        agentCLI: "917557122393",
+        customerCLI: "917557122393",
     },
     kompally: {
         agentName: "Nandini Kompally",
@@ -34,21 +34,21 @@ const agentConfigMap: Record<string, AgentConfig> = {
     },
     kphb: {
         agentName: "Saidulu KPHB",
-        agentNumber: "919059890578",
-        agentCLI: "07557122394",
-        customerCLI: "07557122394",
+        agentNumber: "7799619994",
+        agentCLI: "917557122394",
+        customerCLI: "917557122394",
     },
     kukatpally: {
         agentName: "Saidulu KPHB",
-        agentNumber: "919059890578",
-        agentCLI: "07557122394",
-        customerCLI: "07557122394",
+        agentNumber: "7799619994",
+        agentCLI: "917557122394",
+        customerCLI: "917557122394",
     },
     banjarahills: {
         agentName: "Vijay Banjarahills",
-        agentNumber: "917799649994",
-        agentCLI: "07557122395",
-        customerCLI: "07557122395",
+        agentNumber: "7799619994",
+        agentCLI: "917557122395",
+        customerCLI: "917557122395",
     },
 };
 
@@ -56,6 +56,7 @@ const normalizeLocationKey = (value: string) => {
     const key = value.toLowerCase().replace(/\s+/g, "").trim();
 
     if (key === "kukatpally") return "kphb";
+    if (key === "kukatpallykphb") return "kphb";
     if (key === "kphb") return "kphb";
     if (key === "banjarahills") return "banjarahills";
     if (key === "banjarahill") return "banjarahills";
