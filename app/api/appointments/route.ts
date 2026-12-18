@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { appendLeadToSheet } from "@/lib/leads-sheet";
 
 export async function POST(req: NextRequest) {
   try {
@@ -16,9 +17,9 @@ export async function POST(req: NextRequest) {
       pageName,
     } = body;
 
-    if (!name || !phone || !date || !locationId || !captchaToken) {
+    if (!name || !phone || !captchaToken) {
       return NextResponse.json(
-        { message: "Name, phone, date, location and captcha are required." },
+        { message: "Name, phone and captcha are required." },
         { status: 400 }
       );
     }
@@ -69,29 +70,48 @@ export async function POST(req: NextRequest) {
       process.env.NEXT_PUBLIC_API_BASE_URL ||
       "https://cms.eledenthospitals.com/wp-json/custom/v1";
 
-    const wpRes = await fetch(`${baseUrl}/appointments`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        phone,
-        date,
-        locationId,
-        message,
-        pageUrl,
-        pageName,
-      }),
+    let wpOk = false;
+    let wpMessage = "Failed to create appointment.";
+
+    try {
+      const wpRes = await fetch(`${baseUrl}/appointments`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          date,
+          locationId,
+          message,
+          pageUrl,
+          pageName,
+        }),
+      });
+
+      const wpData = await wpRes.json().catch(() => null);
+      wpOk = wpRes.ok && wpData?.status !== false;
+      wpMessage = wpData?.message || wpMessage;
+    } catch (error) {
+      console.error("Failed to reach WordPress appointments API:", error);
+    }
+
+    const sheetOk = await appendLeadToSheet({
+      name,
+      phone,
+      email,
+      message,
+      pageName: pageName || "Website Form",
+      pageUrl: pageUrl || "",
+      preferredDate: date,
     });
 
-    const wpData = await wpRes.json();
-
-    if (!wpRes.ok) {
+    if (!wpOk && !sheetOk) {
       return NextResponse.json(
-        { message: wpData?.message || "Failed to create appointment." },
-        { status: wpRes.status }
+        { message: wpMessage },
+        { status: 502 }
       );
     }
 
