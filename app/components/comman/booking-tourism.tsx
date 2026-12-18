@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Script from "next/script";
 import type { FC } from "react";
+import LeadForm from "./lead-form";
 
 const BookingTourism: FC = () => {
   return (
@@ -63,23 +63,7 @@ const BookingTourism: FC = () => {
           {/* Desktop Form */}
           <div className="lg:absolute right-10 top-1/2 lg:-translate-y-1/2 w-[440px] z-20 hidden lg:block">
             <div className="relative rounded-[20px] shadow-2xl overflow-hidden bg-white p-10">
-              <iframe
-                src="https://api.leadconnectorhq.com/widget/form/q8QBSGUnldocQANsAzWU"
-                style={{ width: "100%", height: "852px", border: "none", borderRadius: "20px" }}
-                id="inline-q8QBSGUnldocQANsAzWU-tourism"
-                data-layout="{'id':'INLINE'}"
-                data-trigger-type="alwaysShow"
-                data-trigger-value=""
-                data-activation-type="alwaysActivated"
-                data-activation-value=""
-                data-deactivation-type="neverDeactivate"
-                data-deactivation-value=""
-                data-form-name="Website Lead Form"
-                data-height="852"
-                data-layout-iframe-id="inline-q8QBSGUnldocQANsAzWU-tourism"
-                data-form-id="q8QBSGUnldocQANsAzWU"
-                title="Website Lead Form"
-              />
+              <LeadForm pageName="Dental Tourism Banner" title="Book An Appointment" />
             </div>
           </div>
 
@@ -88,28 +72,11 @@ const BookingTourism: FC = () => {
 
         {/* Mobile Form */}
         <div className="z-20 lg:hidden block">
-          <div className="bg-white shadow-2xl">
-            <iframe
-              src="https://api.leadconnectorhq.com/widget/form/q8QBSGUnldocQANsAzWU"
-              style={{ width: "100%", height: "852px", border: "none" }}
-              id="inline-q8QBSGUnldocQANsAzWU-tourism-mob"
-              data-layout="{'id':'INLINE'}"
-              data-trigger-type="alwaysShow"
-              data-trigger-value=""
-              data-activation-type="alwaysActivated"
-              data-activation-value=""
-              data-deactivation-type="neverDeactivate"
-              data-deactivation-value=""
-              data-form-name="Website Lead Form"
-              data-height="852"
-              data-layout-iframe-id="inline-q8QBSGUnldocQANsAzWU-tourism-mob"
-              data-form-id="q8QBSGUnldocQANsAzWU"
-              title="Website Lead Form"
-            />
+          <div className="bg-white shadow-2xl p-6">
+            <LeadForm pageName="Dental Tourism Banner" title="Book An Appointment" />
           </div>
         </div>
       </div>
-      <Script src="https://link.msgsndr.com/js/form_embed.js" strategy="lazyOnload" />
     </section>
   );
 };
