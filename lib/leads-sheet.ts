@@ -1,3 +1,10 @@
+// Google Apps Script web app that appends leads to the "Eledent Website
+// Leads Deta" spreadsheet (see google-apps-script/leads-webhook.gs).
+// Hardcoded (instead of an env var) so the server's deploy doesn't need any
+// extra environment configuration beyond a plain git pull + rebuild.
+const SHEETS_WEBHOOK_URL =
+  "https://script.google.com/macros/s/AKfycbzsUkmdVA4I3zpL33K2WdzRvn6r3SqaPO83unjpnlvM6QOJFjg48WynoWXLjySkVdn25w/exec";
+
 export type LeadSheetInput = {
   name: string;
   phone: string;
@@ -12,16 +19,11 @@ export type LeadSheetInput = {
  * Appends a lead as a new row in the dedicated "Eledent Website Leads Deta"
  * spreadsheet via the Google Apps Script web app (see
  * google-apps-script/leads-webhook.gs). Returns false (without throwing)
- * when the sheet webhook isn't configured or the append fails, so callers
- * can decide how to treat that as a secondary/backup write.
+ * when the append fails, so callers can decide how to treat that as a
+ * secondary/backup write.
  */
 export async function appendLeadToSheet(input: LeadSheetInput): Promise<boolean> {
-  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
-
-  if (!webhookUrl) {
-    console.error("GOOGLE_SHEETS_WEBHOOK_URL is not configured.");
-    return false;
-  }
+  const webhookUrl = SHEETS_WEBHOOK_URL;
 
   const payload = {
     name: input.name,
