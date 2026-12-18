@@ -146,11 +146,11 @@ const LeadForm: FC<LeadFormProps> = ({
   return (
     <form onSubmit={handleSubmit} className={className}>
       {title && (
-        <h3 className="lg:text-2xl text-xl font-semibold mb-2 text-gray-800">{title}</h3>
+        <h3 className="mb-2 pr-8 text-xl font-semibold text-gray-800 sm:text-2xl">{title}</h3>
       )}
       {subtitle && <p className="text-sm text-gray-600 mb-5">{subtitle}</p>}
 
-      <div className={`grid gap-4 ${title ? "mt-5" : ""} ${variant === "full" ? "sm:grid-cols-2" : "grid-cols-1"}`}>
+      <div className={`grid gap-4 ${title ? "mt-5" : ""} ${variant === "full" ? "md:grid-cols-2" : "grid-cols-1"}`}>
         <div>
           <label className={labelClasses}>Full Name *</label>
           <input
@@ -178,7 +178,7 @@ const LeadForm: FC<LeadFormProps> = ({
         </div>
       </div>
 
-      <div className={`mt-4 grid gap-4 ${variant === "full" ? "sm:grid-cols-2" : "grid-cols-1"}`}>
+      <div className={`mt-4 grid gap-4 ${variant === "full" ? "md:grid-cols-2" : "grid-cols-1"}`}>
         <div>
           <label className={labelClasses}>Email *</label>
           <input
@@ -208,7 +208,7 @@ const LeadForm: FC<LeadFormProps> = ({
       </div>
 
       {siteKey && (
-        <div className="mt-4 flex justify-center">
+        <div className="mt-4 flex max-w-full justify-center overflow-hidden max-[360px]:h-[70px] max-[360px]:[&>div]:origin-top-left max-[360px]:[&>div]:scale-[0.85]">
           <ReCAPTCHA ref={recaptchaRef} sitekey={siteKey} />
         </div>
       )}
@@ -217,11 +217,11 @@ const LeadForm: FC<LeadFormProps> = ({
         <p className="mt-3 text-center text-sm font-medium text-red-600">{errorMessage}</p>
       )}
 
-      <div className="flex justify-center mt-6">
+      <div className="mt-6 flex justify-center">
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="bg-[#F37021] text-white px-10 py-3 rounded-full text-sm font-semibold shadow-lg hover:scale-105 transition disabled:opacity-60 disabled:hover:scale-100"
+          className="w-full rounded-full bg-[#F37021] px-10 py-3 text-sm font-semibold text-white shadow-lg transition hover:scale-[1.01] disabled:opacity-60 disabled:hover:scale-100 sm:w-auto sm:min-w-[260px]"
         >
           {status === "submitting" ? "Submitting..." : submitLabel}
         </button>
