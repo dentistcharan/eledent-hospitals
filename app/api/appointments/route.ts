@@ -22,6 +22,7 @@ export async function POST(req: NextRequest) {
       phone,
       date,
       locationId,
+      locationName,
       message,
       captchaToken,
       pageUrl,
@@ -157,6 +158,30 @@ export async function POST(req: NextRequest) {
 
     if (!wpOk && !sheetOk) {
       return NextResponse.json({ message: wpMessage }, { status: 502 });
+    }
+
+    const callLocation = String(locationName || locationId || "").trim();
+    if (callLocation) {
+      try {
+        const callResponse = await fetch(new URL("/api/click-to-call", req.url), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            customer: phone,
+            locationId: callLocation,
+          }),
+          cache: "no-store",
+        });
+
+        if (!callResponse.ok) {
+          const callError = await callResponse.text();
+          console.error("Failed to initiate DeepCall:", callError);
+        }
+      } catch (callError) {
+        // The lead is already saved, so a telephony outage must not turn a
+        // successful form submission into an error for the customer.
+        console.error("Error initiating DeepCall:", callError);
+      }
     }
 
     return NextResponse.json(

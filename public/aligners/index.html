@@ -1174,6 +1174,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         });
                     })
                     .then(function () {
+                        // This legacy inline form is handled by PHP instead of
+                        // /api/appointments, so initiate the same location-based
+                        // click-to-call flow explicitly after the lead is saved.
+                        return fetch('/api/click-to-call', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                customer: phone.replace(/\s/g, ''),
+                                locationId: clinic
+                            })
+                        }).catch(function () {
+                            // A telephony outage must not hide a successfully
+                            // saved lead from the customer.
+                        });
+                    })
+                    .then(function () {
                         trackEvent('form_submit_success');
                         form.reset();
                         setTrackingFields();
@@ -1511,7 +1527,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 });
             };
 
-            document.querySelectorAll('form.lead-form').forEach(function (form) {
+            document.querySelectorAll('form.lead-form:not(#consultation-form)').forEach(function (form) {
                 form.addEventListener('submit', function (e) {
                     e.preventDefault();
 
