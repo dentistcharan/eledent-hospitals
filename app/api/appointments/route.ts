@@ -148,10 +148,9 @@ export async function POST(req: NextRequest) {
         name,
         phone,
         email,
-        message,
         pageName: pageName || "Website Form",
         pageUrl: pageUrl || "",
-        locationId,
+        locationId: locationName || locationId,
       }),
     ]);
 
