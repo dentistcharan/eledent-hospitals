@@ -537,6 +537,11 @@
                             <option value="Kondapur">Kondapur</option>
                         </select>
                     </div>
+                    <input type="hidden" name="utm_source">
+                    <input type="hidden" name="utm_medium">
+                    <input type="hidden" name="utm_campaign">
+                    <input type="hidden" name="utm_term">
+                    <input type="hidden" name="utm_content">
                     <div class="g-recaptcha" style="margin-bottom:16px;"
                         data-sitekey="6LcevwAtAAAAAF_Q9kPDzH8XOFc_KVpkX3rtRa0e"></div>
                     <button type="submit"
@@ -1626,6 +1631,11 @@
                             <option value="Kondapur">Kondapur</option>
                         </select>
                     </div>
+                    <input type="hidden" name="utm_source">
+                    <input type="hidden" name="utm_medium">
+                    <input type="hidden" name="utm_campaign">
+                    <input type="hidden" name="utm_term">
+                    <input type="hidden" name="utm_content">
                     <div class="g-recaptcha" style="margin-bottom:16px;"
                         data-sitekey="6LcevwAtAAAAAF_Q9kPDzH8XOFc_KVpkX3rtRa0e"></div>
                     <button type="submit"
@@ -1890,6 +1900,17 @@
     <script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaReady&render=explicit" async defer></script>
     <script>
         (function () {
+            // Populate each form's hidden utm_* fields from the page URL's
+            // query string, same as GHL's own hidden-field behaviour.
+            var urlParams = new URLSearchParams(window.location.search);
+            ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (key) {
+                var val = urlParams.get(key);
+                if (!val) return;
+                document.querySelectorAll('[name="' + key + '"]').forEach(function (input) {
+                    input.value = val;
+                });
+            });
+
             function getRecaptchaToken(form) {
                 var widget = form.querySelector('.g-recaptcha');
                 if (!widget || typeof grecaptcha === 'undefined') return '';
@@ -1928,6 +1949,12 @@
                     var locationEl = form.querySelector('[name="location"]');
                     var location = locationEl ? locationEl.value : '';
 
+                    var utmParts = [];
+                    [['utm_source', 'Source'], ['utm_medium', 'Medium'], ['utm_campaign', 'Campaign'], ['utm_term', 'Term'], ['utm_content', 'Content']].forEach(function (pair) {
+                        var el = form.querySelector('[name="' + pair[0] + '"]');
+                        if (el && el.value) utmParts.push(pair[1] + ': ' + el.value);
+                    });
+
                     msgEl.style.color = '#c0392b';
                     msgEl.textContent = '';
 
@@ -1962,7 +1989,7 @@
                             phone: phone,
                             email: email,
                             locationId: location,
-                            message: location ? ('Location: ' + location) : '',
+                            message: [location ? ('Location: ' + location) : '', utmParts.join(', ')].filter(Boolean).join(' | '),
                             pageName: form.getAttribute('data-page-name') || 'Root Canal Treatment LP',
                             pageUrl: window.location.href,
                             captchaToken: captchaToken,
