@@ -90,18 +90,45 @@
 
                         <p class="discount-info"> Get <span> 10% Discount </span> on all Dental Treatments </p>
                         <form class="service-form lead-form" data-page-name="Kondapur Generic LP - Inline Form" novalidate>
-                            <div class="input-group">
-                                <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
-                                <input type="text" class="form-control" name="name" placeholder="Full Name" required>
+                            <div class="row" style="margin:0 -6px;">
+                                <div class="col-6" style="padding:0 6px;">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" name="firstName" placeholder="First Name"
+                                            style="padding-left:11px;" required>
+                                    </div>
+                                </div>
+                                <div class="col-6" style="padding:0 6px;">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" name="lastName" placeholder="Last Name"
+                                            style="padding-left:11px;" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin:0 -6px;">
+                                <div class="col-6" style="padding:0 6px;">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+                                        <input type="tel" class="form-control" name="phone" placeholder="Mobile"
+                                            inputmode="numeric" maxlength="10" required>
+                                    </div>
+                                </div>
+                                <div class="col-6" style="padding:0 6px;">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+                                        <input type="email" class="form-control" name="email" placeholder="Email"
+                                            required>
+                                    </div>
+                                </div>
                             </div>
                             <div class="input-group">
-                                <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
-                                <input type="tel" class="form-control" name="phone" placeholder="Phone Number"
-                                    inputmode="numeric" maxlength="10" required>
-                            </div>
-                            <div class="input-group">
-                                <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
-                                <input type="email" class="form-control" name="email" placeholder="Email (optional)">
+                                <select class="form-control" name="location" style="padding-left:11px;">
+                                    <option value="">Location (Please Select)</option>
+                                    <option value="Kompally">Kompally</option>
+                                    <option value="Manikonda">Manikonda</option>
+                                    <option value="Banjara Hills">Banjara Hills</option>
+                                    <option value="Kukatpally">Kukatpally</option>
+                                    <option value="Kondapur">Kondapur</option>
+                                </select>
                             </div>
                             <div class="g-recaptcha" style="margin-bottom:16px;"
                                 data-sitekey="6LcevwAtAAAAAF_Q9kPDzH8XOFc_KVpkX3rtRa0e"></div>
@@ -1039,18 +1066,45 @@
             <div class="iframe-wrapper">
                 <form class="service-form lead-form" data-page-name="Kondapur Generic LP - Popup Form" novalidate
                     style="padding:4px;">
-                    <div class="input-group">
-                        <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
-                        <input type="text" class="form-control" name="name" placeholder="Full Name" required>
+                    <div class="row" style="margin:0 -6px;">
+                        <div class="col-6" style="padding:0 6px;">
+                            <div class="input-group">
+                                <input type="text" class="form-control" name="firstName" placeholder="First Name"
+                                    style="padding-left:11px;" required>
+                            </div>
+                        </div>
+                        <div class="col-6" style="padding:0 6px;">
+                            <div class="input-group">
+                                <input type="text" class="form-control" name="lastName" placeholder="Last Name"
+                                    style="padding-left:11px;" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin:0 -6px;">
+                        <div class="col-6" style="padding:0 6px;">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+                                <input type="tel" class="form-control" name="phone" placeholder="Mobile"
+                                    inputmode="numeric" maxlength="10" required>
+                            </div>
+                        </div>
+                        <div class="col-6" style="padding:0 6px;">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+                                <input type="email" class="form-control" name="email" placeholder="Email"
+                                    required>
+                            </div>
+                        </div>
                     </div>
                     <div class="input-group">
-                        <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
-                        <input type="tel" class="form-control" name="phone" placeholder="Phone Number"
-                            inputmode="numeric" maxlength="10" required>
-                    </div>
-                    <div class="input-group">
-                        <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
-                        <input type="email" class="form-control" name="email" placeholder="Email (optional)">
+                        <select class="form-control" name="location" style="padding-left:11px;">
+                            <option value="">Location (Please Select)</option>
+                            <option value="Kompally">Kompally</option>
+                            <option value="Manikonda">Manikonda</option>
+                            <option value="Banjara Hills">Banjara Hills</option>
+                            <option value="Kukatpally">Kukatpally</option>
+                            <option value="Kondapur">Kondapur</option>
+                        </select>
                     </div>
                     <div class="g-recaptcha" style="margin-bottom:16px;"
                         data-sitekey="6LcevwAtAAAAAF_Q9kPDzH8XOFc_KVpkX3rtRa0e"></div>
@@ -1254,19 +1308,26 @@
 
                     var msgEl = form.querySelector('.lead-form-msg');
                     var btn = form.querySelector('button[type="submit"]');
-                    var name = form.querySelector('[name="name"]').value.trim();
+                    var firstName = form.querySelector('[name="firstName"]').value.trim();
+                    var lastName = form.querySelector('[name="lastName"]').value.trim();
                     var phone = form.querySelector('[name="phone"]').value.trim();
                     var email = form.querySelector('[name="email"]').value.trim();
+                    var locationEl = form.querySelector('[name="location"]');
+                    var location = locationEl ? locationEl.value : '';
 
                     msgEl.style.color = '#c0392b';
                     msgEl.textContent = '';
 
-                    if (!name) {
-                        msgEl.textContent = 'Please enter your name.';
+                    if (!firstName || !lastName) {
+                        msgEl.textContent = 'Please enter your first and last name.';
                         return;
                     }
                     if (!/^[0-9]{10}$/.test(phone)) {
                         msgEl.textContent = 'Please enter a valid 10-digit phone number.';
+                        return;
+                    }
+                    if (!/^\S+@\S+\.\S+$/.test(email)) {
+                        msgEl.textContent = 'Please enter a valid email address.';
                         return;
                     }
 
@@ -1284,9 +1345,11 @@
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                            name: name,
+                            name: firstName + ' ' + lastName,
                             phone: phone,
                             email: email,
+                            locationId: location,
+                            message: location ? ('Location: ' + location) : '',
                             pageName: form.getAttribute('data-page-name') || 'Kondapur Generic LP',
                             pageUrl: window.location.href,
                             captchaToken: captchaToken,
