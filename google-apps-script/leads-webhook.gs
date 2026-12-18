@@ -31,6 +31,14 @@ const HEADERS = [
   "Message",
   "Page URL",
   "Page Name",
+  "UTM Source",
+  "UTM Medium",
+  "UTM Campaign",
+  "UTM Term",
+  "UTM Content",
+  "GCLID",
+  "FBCLID",
+  "Submission ID",
 ];
 
 function doPost(e) {
@@ -51,9 +59,26 @@ function doPost(e) {
       body.message || "",
       body.pageUrl || "",
       body.pageName || "",
+      body.utmSource || "",
+      body.utmMedium || "",
+      body.utmCampaign || "",
+      body.utmTerm || "",
+      body.utmContent || "",
+      body.gclid || "",
+      body.fbclid || "",
+      body.submissionId || "",
     ];
 
     sheet.appendRow(row);
+    const appendedRow = sheet.getLastRow();
+    sheet
+      .getRange(appendedRow, 1, 1, HEADERS.length)
+      .setVerticalAlignment("middle")
+      .setHorizontalAlignment("left")
+      .setFontSize(10)
+      .setBorder(true, true, true, true, true, true, "#E5E7EB", SpreadsheetApp.BorderStyle.SOLID)
+      .setWrap(true);
+    sheet.setRowHeight(appendedRow, 36);
 
     return jsonResponse({ status: true, message: "Lead Added" });
   } catch (error) {
@@ -62,9 +87,25 @@ function doPost(e) {
 }
 
 function ensureHeaders(sheet) {
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(HEADERS);
-  }
+  const headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
+  headerRange
+    .setValues([HEADERS])
+    .setBackground("#F37021")
+    .setFontColor("#FFFFFF")
+    .setFontWeight("bold")
+    .setHorizontalAlignment("center")
+    .setVerticalAlignment("middle")
+    .setFontSize(10)
+    .setBorder(true, true, true, true, true, true, "#D65F13", SpreadsheetApp.BorderStyle.SOLID)
+    .setWrap(true);
+
+  sheet.setFrozenRows(1);
+  sheet.setRowHeight(1, 44);
+
+  const widths = [80, 170, 160, 200, 130, 130, 260, 280, 170, 140, 140, 170, 150, 170, 220, 220, 220];
+  widths.forEach(function (width, index) {
+    sheet.setColumnWidth(index + 1, width);
+  });
 }
 
 function jsonResponse(obj) {
