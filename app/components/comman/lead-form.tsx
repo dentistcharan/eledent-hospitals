@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { FC } from "react";
+import { useRouter } from "next/navigation";
 import ReCAPTCHA from "react-google-recaptcha";
 
 type LeadFormProps = {
@@ -27,6 +28,7 @@ const LeadForm: FC<LeadFormProps> = ({
   onSuccess,
   className = "",
 }) => {
+  const router = useRouter();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -101,6 +103,7 @@ const LeadForm: FC<LeadFormProps> = ({
       setMessage("");
       recaptchaRef.current?.reset();
       onSuccess?.();
+      router.push("/thankyou");
     } catch (err) {
       setStatus("error");
       setErrorMessage(

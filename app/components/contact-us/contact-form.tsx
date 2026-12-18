@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FC } from "react";
+import { useRouter } from "next/navigation";
 import ReCAPTCHA from "react-google-recaptcha";
 
 type LocationOption = {
@@ -16,6 +17,7 @@ function todayIso() {
 }
 
 const ContactForm: FC = () => {
+  const router = useRouter();
   const [locations, setLocations] = useState<LocationOption[]>([]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -127,6 +129,7 @@ const ContactForm: FC = () => {
       setLocationId("");
       setMessage("");
       recaptchaRef.current?.reset();
+      router.push("/thankyou");
     } catch (err) {
       setStatus("error");
       setErrorMessage(
