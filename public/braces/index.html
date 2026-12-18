@@ -4,9 +4,6 @@
 <html lang="en">
 
     <head>
-        <link rel="preconnect" href="https://api.leadconnectorhq.com"
-            crossorigin>
-        <link rel="preconnect" href="https://link.msgsndr.com" crossorigin>
         <base href="/braces/" />
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -104,27 +101,29 @@
 
                         <p class="discount-info"> Book Your Free <span>Braces Consultation</span> </p> -->
 
-                            <iframe
-                                src="https://api.leadconnectorhq.com/widget/form/G8p1wWzzKB0QGdSwCz2A"
-                                style="width:100%;height:100%;border:none;border-radius:3px"
-                                id="inline-G8p1wWzzKB0QGdSwCz2A"
-                                data-layout="{'id':'INLINE'}"
-                                data-trigger-type="alwaysShow"
-                                data-trigger-value
-                                data-activation-type="alwaysActivated"
-                                data-activation-value
-                                data-deactivation-type="neverDeactivate"
-                                data-deactivation-value
-                                data-form-name="Braces Google Ads LP"
-                                data-height="955"
-                                data-layout-iframe-id="inline-G8p1wWzzKB0QGdSwCz2A"
-                                data-form-id="G8p1wWzzKB0QGdSwCz2A"
-                                data-cookie-consent="true"
-                                data-cookie-consent-provider="auto"
-                                title="Braces Google Ads LP">
-                            </iframe>
-                            <script defer
-                                src="https://link.msgsndr.com/js/form_embed.js"></script>
+                            <form class="service-form lead-form" data-page-name="Braces LP - Inline Form" novalidate>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+                                    <input type="text" class="form-control" name="name" placeholder="Full Name" required>
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+                                    <input type="tel" class="form-control" name="phone" placeholder="Phone Number"
+                                        inputmode="numeric" maxlength="10" required>
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+                                    <input type="email" class="form-control" name="email" placeholder="Email (optional)">
+                                </div>
+                                <div class="g-recaptcha" style="margin-bottom:16px;"
+                                    data-sitekey="6LcevwAtAAAAAF_Q9kPDzH8XOFc_KVpkX3rtRa0e"></div>
+                                <div class="form-sbmt-btn">
+                                    <button type="submit" class="cmn-btn"
+                                        style="width:100%;border:none;border-radius:13px;color:#fff;cursor:pointer;">Book
+                                        Appointment</button>
+                                </div>
+                                <p class="lead-form-msg" style="margin:10px 0 0;font-size:13px;text-align:center;"></p>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -968,25 +967,30 @@
                             Consultation</span> </p> -->
 
                     <div class="iframe-wrapper">
-                       <iframe loading="lazy"
-                                src="https://api.leadconnectorhq.com/widget/form/G8p1wWzzKB0QGdSwCz2A"
-                                style="width:100%;height:100%;border:none;border-radius:3px"
-                                id="popup-G8p1wWzzKB0QGdSwCz2A"
-                                data-layout="{'id':'INLINE'}"
-                                data-trigger-type="alwaysShow"
-                                data-trigger-value
-                                data-activation-type="alwaysActivated"
-                                data-activation-value
-                                data-deactivation-type="neverDeactivate"
-                                data-deactivation-value
-                                data-form-name="Braces Google Ads LP"
-                                data-height="955"
-                                data-layout-iframe-id="popup-G8p1wWzzKB0QGdSwCz2A"
-                                data-form-id="G8p1wWzzKB0QGdSwCz2A"
-                                data-cookie-consent="true"
-                                data-cookie-consent-provider="auto"
-                                title="Braces Google Ads LP">
-                            </iframe>
+                        <form class="service-form lead-form" data-page-name="Braces LP - Popup Form" novalidate
+                            style="padding:4px;">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+                                <input type="text" class="form-control" name="name" placeholder="Full Name" required>
+                            </div>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+                                <input type="tel" class="form-control" name="phone" placeholder="Phone Number"
+                                    inputmode="numeric" maxlength="10" required>
+                            </div>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+                                <input type="email" class="form-control" name="email" placeholder="Email (optional)">
+                            </div>
+                            <div class="g-recaptcha" style="margin-bottom:16px;"
+                                data-sitekey="6LcevwAtAAAAAF_Q9kPDzH8XOFc_KVpkX3rtRa0e"></div>
+                            <div class="form-sbmt-btn">
+                                <button type="submit" class="cmn-btn"
+                                    style="width:100%;border:none;border-radius:13px;color:#fff;cursor:pointer;">Book
+                                    Appointment</button>
+                            </div>
+                            <p class="lead-form-msg" style="margin:10px 0 0;font-size:13px;text-align:center;"></p>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -1111,9 +1115,6 @@
                 let scrollPercent = (scrollTop / (docHeight - winHeight)) * 100;
 
                 if (scrollPercent >= 50 && !shown) {
-                    if (!$('#popup-form-iframe').attr('src')) {
-                        $('#popup-form-iframe').attr('src', 'https://api.leadconnectorhq.com/widget/form/OL00jqx0uad1lQkgc422');
-                    }
                     $('#book-popup').fadeIn(400);
                     shown = true;
                 }
@@ -1123,6 +1124,98 @@
                 $('#book-popup').fadeOut(400);
             });
         });
+    </script>
+
+    <!-- Lead form submission (replaces old GHL iframe forms) -->
+    <script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaReady&render=explicit" async defer></script>
+    <script>
+        (function () {
+            function getRecaptchaToken(form) {
+                var widget = form.querySelector('.g-recaptcha');
+                if (!widget || typeof grecaptcha === 'undefined') return '';
+                var widgetId = widget.getAttribute('data-widgetid');
+                return grecaptcha.getResponse(widgetId || 0);
+            }
+
+            function resetRecaptcha(form) {
+                var widget = form.querySelector('.g-recaptcha');
+                if (!widget || typeof grecaptcha === 'undefined') return;
+                var widgetId = widget.getAttribute('data-widgetid');
+                grecaptcha.reset(widgetId || 0);
+            }
+
+            window.onRecaptchaReady = function () {
+                document.querySelectorAll('.g-recaptcha').forEach(function (widget) {
+                    var id = grecaptcha.render(widget, {
+                        sitekey: widget.getAttribute('data-sitekey'),
+                    });
+                    widget.setAttribute('data-widgetid', id);
+                });
+            };
+
+            document.querySelectorAll('form.lead-form').forEach(function (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    var msgEl = form.querySelector('.lead-form-msg');
+                    var btn = form.querySelector('button[type="submit"]');
+                    var name = form.querySelector('[name="name"]').value.trim();
+                    var phone = form.querySelector('[name="phone"]').value.trim();
+                    var email = form.querySelector('[name="email"]').value.trim();
+
+                    msgEl.style.color = '#c0392b';
+                    msgEl.textContent = '';
+
+                    if (!name) {
+                        msgEl.textContent = 'Please enter your name.';
+                        return;
+                    }
+                    if (!/^[0-9]{10}$/.test(phone)) {
+                        msgEl.textContent = 'Please enter a valid 10-digit phone number.';
+                        return;
+                    }
+
+                    var captchaToken = getRecaptchaToken(form);
+                    if (!captchaToken) {
+                        msgEl.textContent = 'Please complete the captcha.';
+                        return;
+                    }
+
+                    var originalText = btn.textContent;
+                    btn.disabled = true;
+                    btn.textContent = 'Submitting...';
+
+                    fetch('/api/appointments', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            name: name,
+                            phone: phone,
+                            email: email,
+                            pageName: form.getAttribute('data-page-name') || 'Braces LP',
+                            pageUrl: window.location.href,
+                            captchaToken: captchaToken,
+                        }),
+                    })
+                        .then(function (res) {
+                            return res.json().catch(function () { return {}; }).then(function (data) {
+                                if (!res.ok || !data.success) {
+                                    throw new Error(data.message || 'Submission failed');
+                                }
+                            });
+                        })
+                        .then(function () {
+                            window.location.href = 'thankyou.html';
+                        })
+                        .catch(function () {
+                            msgEl.textContent = 'Could not save your request. Please try again or call us.';
+                            btn.disabled = false;
+                            btn.textContent = originalText;
+                            resetRecaptcha(form);
+                        });
+                });
+            });
+        })();
     </script>
 
             <!-- Modal popup end -->
