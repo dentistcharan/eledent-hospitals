@@ -11,10 +11,12 @@
     "test:landing-pixel": "node scripts/test-landing-pixel.mjs"
   },
   "dependencies": {
+    "@types/nodemailer": "^8.0.2",
     "autoprefixer": "^10.5.0",
     "libphonenumber-js": "^1.12.41",
     "lucide-react": "^0.563.0",
     "next": "16.1.6",
+    "nodemailer": "^10.6.7",
     "postcss": "^8.5.13",
     "react": "19.2.3",
     "react-dom": "19.2.3",
