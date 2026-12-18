@@ -70,11 +70,10 @@ export async function POST(req: NextRequest) {
       process.env.NEXT_PUBLIC_API_BASE_URL ||
       "https://cms.eledenthospitals.com/wp-json/custom/v1";
 
-    let wpOk = false;
     let wpMessage = "Failed to create appointment.";
 
-    try {
-      const wpRes = await fetch(`${baseUrl}/appointments`, {
+    const [wpResult, sheetOk] = await Promise.all([
+      fetch(`${baseUrl}/appointments`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -89,24 +88,28 @@ export async function POST(req: NextRequest) {
           pageUrl,
           pageName,
         }),
-      });
+      })
+        .then(async (wpRes) => {
+          const wpData = await wpRes.json().catch(() => null);
+          if (wpData?.message) wpMessage = wpData.message;
+          return wpRes.ok && wpData?.status !== false;
+        })
+        .catch((error) => {
+          console.error("Failed to reach WordPress appointments API:", error);
+          return false;
+        }),
+      appendLeadToSheet({
+        name,
+        phone,
+        email,
+        message,
+        pageName: pageName || "Website Form",
+        pageUrl: pageUrl || "",
+        preferredDate: date,
+      }),
+    ]);
 
-      const wpData = await wpRes.json().catch(() => null);
-      wpOk = wpRes.ok && wpData?.status !== false;
-      wpMessage = wpData?.message || wpMessage;
-    } catch (error) {
-      console.error("Failed to reach WordPress appointments API:", error);
-    }
-
-    const sheetOk = await appendLeadToSheet({
-      name,
-      phone,
-      email,
-      message,
-      pageName: pageName || "Website Form",
-      pageUrl: pageUrl || "",
-      preferredDate: date,
-    });
+    const wpOk = wpResult;
 
     if (!wpOk && !sheetOk) {
       return NextResponse.json(
