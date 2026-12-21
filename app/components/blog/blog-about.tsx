@@ -49,6 +49,69 @@ type BlogListingSectionProps = {
 
 const DEFAULT_BLOGS_PER_PAGE = 6;
 
+const DENTAL_GUIDES = [
+  {
+    href: "/blogs/types-of-bad-breath-smells",
+    title: "Types of Bad Breath Smells and What They Mean",
+  },
+  {
+    href: "/blogs/single-tooth-implant-vs-bridge-which-fits-your-tooth",
+    title: "Single Tooth Implant vs Bridge",
+  },
+  {
+    href: "/blogs/hydrogen-peroxide-to-whiten-teeth-what-is-safe",
+    title: "Using Hydrogen Peroxide to Whiten Teeth Safely",
+  },
+  {
+    href: "/blogs/laser-flap-surgery-vs-traditional-flap-surgery-which-fits",
+    title: "Laser Flap Surgery vs Traditional Flap Surgery",
+  },
+  {
+    href: "/blogs/5-common-symptoms-that-may-indicate-tmj-disorder",
+    title: "5 Common Symptoms of TMJ Disorder",
+  },
+  {
+    href: "/blogs/how-do-parents-book-invisalign-consultations-for-teens",
+    title: "Invisalign Consultations for Teens",
+  },
+  {
+    href: "/blogs/all-on-4-dental-implants-in-kondapur",
+    title: "All-on-4 Dental Implants in Kondapur",
+  },
+  {
+    href: "/blogs/laser-gum-treatment-cost-what-should-you-budget-for",
+    title: "Laser Gum Treatment Cost Guide",
+  },
+  {
+    href: "/blogs/how-flap-surgery-helps-in-treating-advanced-gum-disease",
+    title: "Flap Surgery for Advanced Gum Disease",
+  },
+  {
+    href: "/services/best-orthodontist-in-kukatpally",
+    title: "Best Orthodontist in Kukatpally",
+  },
+  {
+    href: "/blogs/can-you-try-aligners-for-a-day-before-leaving-braces",
+    title: "Can You Try Aligners Before Leaving Braces?",
+  },
+  {
+    href: "/blogs/how-sugar-affects-childrens-teeth-what-every-parent-needs-to-know",
+    title: "How Sugar Affects Children's Teeth",
+  },
+  {
+    href: "/best-dental-clinic-in-kompally",
+    title: "Best Dental Clinic in Kompally",
+  },
+  {
+    href: "/blogs/the-benefits-of-digital-dentistry-advanced-technology-for-precise-care",
+    title: "Benefits of Digital Dentistry",
+  },
+  {
+    href: "/blogs/when-should-your-child-first-visit-an-orthodontist-a-parents-guide-to-early-orthodontic-care",
+    title: "When Should Your Child First Visit an Orthodontist?",
+  },
+] as const;
+
 const formatDate = (dateString: string) => {
   if (!dateString) return "";
   const date = new Date(dateString);
@@ -397,6 +460,37 @@ const BlogListingSection: FC<BlogListingSectionProps> = ({
             />
           )}
         </div>
+
+        <nav
+          aria-labelledby="dental-guides-heading"
+          className="mt-10 rounded-[20px] bg-white p-6 shadow-sm lg:p-8"
+        >
+          <h2
+            id="dental-guides-heading"
+            className="text-2xl font-semibold text-[#f47c20]"
+          >
+            Explore More Dental Guides
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-[#555]">
+            Find practical guidance on dental treatments, oral health, and care
+            options from Eledent Dental Hospitals.
+          </p>
+          <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+            {DENTAL_GUIDES.map((guide) => (
+              <li key={guide.href}>
+                <Link
+                  href={guide.href}
+                  className="inline-flex items-start gap-2 text-sm font-medium leading-5 text-[#333] transition hover:text-[#f47c20]"
+                >
+                  <span aria-hidden="true" className="text-[#f47c20]">
+                    →
+                  </span>
+                  <span>{guide.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   );
