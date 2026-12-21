@@ -127,6 +127,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/services/smile-design-in-kondapur",
+        destination: "/services/smile-designing-in-kondapur",
+        permanent: true,
+      },
+      {
+        source: "/services/smile-design-in-banjara-hills",
+        destination: "/services/smile-designing-in-banjara-hills",
+        permanent: true,
+      },
+      {
         source: "/location/:slug",
         destination: "/:slug",
         permanent: true,
